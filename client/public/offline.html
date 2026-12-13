@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline — BOOKORA</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; background: #040208; color: #f8fafc; display: flex; min-height: 100vh; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+      .card { max-width: 380px; padding: 32px; border-radius: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(199,125,255,0.25); }
+      h1 { margin: 0 0 8px; font-size: 24px; background: linear-gradient(90deg, #c77dff, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+      p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+      button { margin-top: 18px; padding: 12px 24px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #9d4edd, #22d3ee); color: #fff; font-weight: 600; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>BOOKORA</h1>
+      <p>You're currently offline. Reconnect to browse new eBooks, sync your progress, or complete purchases.</p>
+      <button onclick="location.reload()">Try Again</button>
+    </div>
+  </body>
+</html>

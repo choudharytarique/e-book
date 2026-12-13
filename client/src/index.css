@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #040208;
+    color: #f8fafc;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(18, 11, 36, 0.72));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(199, 125, 255, 0.16);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .glass-nav {
+    background: rgba(9, 6, 18, 0.84);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(157, 78, 221, 0.22);
+  }
+
+  .neon-btn {
+    background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 50%, #06b6d4 100%);
+    box-shadow: 0 4px 22px rgba(157, 78, 221, 0.42);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .neon-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(199, 125, 255, 0.55);
+    filter: brightness(1.06);
+  }
+
+  .neon-btn:active {
+    transform: scale(0.98);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #f8fafc 0%, #c77dff 50%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* 3D Book Card Perspective (GPU-friendly for mid-range Android) */
+.book-3d-wrapper {
+  perspective: 900px;
+}
+
+.book-3d-cover {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.book-3d-wrapper:hover .book-3d-cover {
+  transform: rotateY(-12deg) rotateX(4deg) translateY(-6px);
+  box-shadow: 12px 18px 34px rgba(157, 78, 221, 0.35), 0 0 18px rgba(34, 211, 238, 0.22);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotateY(-8deg); }
+  50% { transform: translateY(-10px) rotateY(4deg); }
+}
+
+.animate-float-3d {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.5s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #090612; }
+::-webkit-scrollbar-thumb { background: rgba(157, 78, 221, 0.45); border-radius: 9999px; }

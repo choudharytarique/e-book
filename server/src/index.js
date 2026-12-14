@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
@@ -71,6 +71,15 @@ app.use('/api/*', (_req, res) => {
   res.status(404).json({ error: 'API endpoint not found.' });
 });
 
+// Serve BOOKORA React frontend
+const CLIENT_DIST = path.join(__dirname, '../../client/dist');
+
+app.use(express.static(CLIENT_DIST));
+
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) return next();
+  res.sendFile(path.join(CLIENT_DIST, 'index.html'));
+});
 // Global error handler
 app.use((err, _req, res, _next) => {
   console.error('[BOOKORA Error]', err);
@@ -92,3 +101,4 @@ if (require.main === module) {
 }
 
 module.exports = app;
+

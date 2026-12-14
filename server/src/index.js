@@ -82,7 +82,6 @@ app.get('*', (req, res, next) => {
 });
 
 // Serve BOOKORA frontend
-const CLIENT_DIST = path.join(__dirname, '../../client/dist');
 app.use(express.static(CLIENT_DIST));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
@@ -109,5 +108,6 @@ if (require.main === module) {
 }
 
 module.exports = app;
+
 
 

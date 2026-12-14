@@ -11,6 +11,8 @@ const env = {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'bookora_db',
+    ssl: process.env.DB_SSL === 'true',
+    sslCa: process.env.DB_SSL_CA || '',
   },
   jwtSecret: process.env.JWT_SECRET || '',
   jwtExpiresInSeconds: Number(process.env.JWT_EXPIRES_IN_SECONDS || 60 * 60 * 24 * 7),

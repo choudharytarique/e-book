@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
@@ -81,12 +81,6 @@ app.get('*', (req, res, next) => {
   res.sendFile(path.join(CLIENT_DIST, 'index.html'));
 });
 
-// Serve BOOKORA frontend
-app.use(express.static(CLIENT_DIST));
-app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api/')) return next();
-  res.sendFile(path.join(CLIENT_DIST, 'index.html'));
-});
 // Global error handler
 app.use((err, _req, res, _next) => {
   console.error('[BOOKORA Error]', err);
